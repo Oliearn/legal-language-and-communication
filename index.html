@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>HK–Taiwan Legal Term Atlas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #000000;
+      --muted: #000000;
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --line: #e3dced;
+      --green: #6546a5;
+      --green-soft: #eee8f8;
+      --orange: #b88616;
+      --orange-soft: #fff3cc;
+      --shadow: 0 16px 42px rgba(67, 45, 106, .10);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 18px; }
+    button, input, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(227, 220, 237, .92);
+      background: rgba(255, 255, 255, .95); backdrop-filter: blur(14px);
+    }
+    .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: #fff; font-family: Georgia, serif; font-size: 21px; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    .corpus-shortcut { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; white-space: nowrap; }
+    .corpus-shortcut-label { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .corpus-shortcut strong { color: var(--green); font-size: 14px; }
+    nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    nav a { padding: 10px 12px; border-radius: 9px; color: var(--muted); font-size: 15px; font-weight: 650; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { background: var(--green-soft); color: var(--green); outline: none; }
+
+    .hero { padding: 72px 0 44px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); align-items: center; gap: 48px; }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero h1 { margin: 14px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 5.21vw, 75px); font-weight: 500; letter-spacing: -.055em; line-height: 1.1; white-space: nowrap; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .hero-copy strong { color: var(--ink); font-weight: 650; }
+    .hero-panel { position: relative; overflow: hidden; min-height: 250px; padding: 27px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+    .hongkong-cover, .taiwan-cover { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, .92fr); align-items: stretch; overflow: hidden; margin: 0 0 24px; border-radius: 20px; }
+    .hongkong-cover { border: 1px solid #d9d0eb; background: #f2eef9; color: inherit; text-decoration: none; cursor: pointer; transition: box-shadow .18s ease; }
+    .hongkong-cover:hover { box-shadow: var(--shadow); }
+    .hongkong-cover:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .taiwan-cover { position: relative; border: 1px solid #eadcae; background: #fff8df; }
+    .cover-overlay-link { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+    .cover-overlay-link:focus-visible { z-index: 5; outline: 3px solid #8c6915; outline-offset: 3px; }
+    .hongkong-cover img, .taiwan-cover img { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 28 / 31; object-fit: cover; object-position: center 54%; }
+    .hongkong-cover-content, .taiwan-cover-content { display: flex; flex-direction: column; justify-content: center; padding: 30px; }
+    .taiwan-cover-content { position: relative; z-index: 2; pointer-events: none; }
+    .taiwan-cover-content a { position: relative; z-index: 3; pointer-events: auto; }
+    .hongkong-cover-content .eyebrow { color: var(--green); }
+    .hongkong-cover-content h2, .taiwan-cover-content h2 { margin: 9px 0 10px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+    .hongkong-cover-content p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .hongkong-cover-content p + p { margin-top: 10px; }
+    .taiwan-cover-content .eyebrow { color: #8c6915; }
+    .taiwan-cover-content p { margin: 0; color: #000000; font-size: 15px; line-height: 1.7; }
+    .taiwan-cover-content p + p { margin-top: 10px; }
+    .panel-label { color: var(--muted); font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .stat-number { margin: 11px 0 3px; font-family: Georgia, serif; font-size: 55px; letter-spacing: -.06em; }
+    .stat-caption { color: var(--muted); font-size: 15px; }
+    .stat-pair { display: flex; gap: 12px; margin-top: 24px; }
+    .stat-chip { min-width: 100px; padding: 10px 12px; border-radius: 11px; background: #f0ebf8; }
+    .stat-chip b { display: block; font-size: 18px; }
+    .stat-chip span { color: var(--muted); font-size: 13px; }
+
+    .quick-search { display: flex; gap: 9px; margin: 4px 0 72px; padding: 9px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 8px 26px rgba(67,45,106,.06); scroll-margin-top: 90px; }
+    .quick-search input { flex: 1; min-width: 0; padding: 12px 14px; border: 0; background: transparent; color: var(--ink); outline: none; }
+    .quick-search input::placeholder { color: #000000; }
+    .button-primary, .button-secondary { border: 0; border-radius: 10px; padding: 12px 18px; cursor: pointer; font-weight: 700; }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: #503581; }
+    .button-secondary { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .button-secondary:hover { border-color: #b9a8d7; background: #f8f5fc; }
+
+    .section { padding: 48px 0 58px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .disclaimer-heading { align-items: flex-start; }
+    .section-heading h2 { margin: 7px 0 0; font-family: Georgia, serif; font-size: clamp(28px, 4vw, 40px); font-weight: 500; letter-spacing: -.04em; }
+    .section-heading p { max-width: 560px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .disclaimer-copy { max-width: 560px; }
+    .disclaimer-copy span { display: block; }
+    .disclaimer-copy span + span { margin-top: 10px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 4px; }
+    .tool-card { min-height: 155px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+    .tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .tool-icon { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; background: var(--green-soft); color: var(--green); font-weight: 800; }
+    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .tool-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    .filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .filter-bar input { flex: 1 1 240px; min-width: 180px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .filter-bar select { min-width: 150px; padding: 10px 30px 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+    .result-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 2px; color: var(--muted); font-size: 14px; }
+    .results { display: grid; gap: 12px; }
+    .result-card { min-width: 0; padding: 19px 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .result-card-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .result-card h3 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 23px; font-weight: 500; letter-spacing: -.025em; }
+    .headword { color: var(--muted); font-size: 13px; }
+    .category-badge { padding: 6px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .jurisdiction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .jurisdiction { padding: 13px; border-radius: 11px; background: #f3eff9; }
+    .jurisdiction.tw { background: #fff8df; }
+    .jurisdiction-title { margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .term-list { color: var(--ink); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+    .term-list + .term-list { margin-top: 4px; color: #000000; font-family: ui-sans-serif, system-ui, sans-serif; }
+    .pair-list { overflow: hidden; border: 1px solid rgba(44, 36, 64, .1); border-radius: 8px; }
+    .pair-row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(44, 36, 64, .1); }
+    .pair-row:first-child { border-top: 0; }
+    .pair-cell { min-width: 0; padding: 8px 9px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .pair-cell + .pair-cell { border-left: 1px solid rgba(44, 36, 64, .1); }
+    .pair-header { background: rgba(101, 70, 165, .06); color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .pair-unmatched { background: #fbebef; color: #873e55; }
+    .pair-note { grid-column: 1 / -1; padding: 0 9px 8px; color: #873e55; font-size: 12px; }
+    .pair-method { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .source-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 11px; }
+    .source-link { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; }
+    .empty-state { padding: 36px 20px; border: 1px dashed #cbbfda; border-radius: 14px; color: var(--muted); text-align: center; }
+    .more-row { display: flex; justify-content: center; padding-top: 15px; }
+
+    .viz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .viz-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .viz-card.alphabet-card, .viz-card.network-card { grid-column: 1 / -1; }
+    .network-card { min-width: 0; }
+    .viz-card h3 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .viz-card > p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .network-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 0 0 13px; }
+    .network-control { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .network-control select { min-width: 145px; }
+    .network-control input[type="range"] { width: 130px; accent-color: var(--green); }
+    .network-control output { color: var(--ink); }
+    .network-control-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .network-control-buttons button { padding: 9px 13px; }
+    .network-stats { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .network-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .network-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .network-legend i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+    .network-scroll { max-height: 720px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(circle at 50% 45%, #fff 0, #fbf9fd 100%); }
+    .network-svg { display: block; width: 100%; min-width: 760px; touch-action: none; }
+    .network-svg.is-panning { cursor: grabbing; }
+    .network-column-label { fill: var(--muted); font: 700 12px system-ui, sans-serif; letter-spacing: .08em; }
+    .network-edge { fill: none; stroke-width: 1.5; opacity: .36; }
+    .network-edge.hk { stroke: #6546a5; }
+    .network-edge.tw { stroke: #b18527; }
+    .network-edge.is-highlighted { opacity: .9; stroke-width: 2.5; }
+    .network-edge.is-muted { opacity: .055; }
+    .network-node { cursor: pointer; }
+    .network-node circle { stroke: #fff; stroke-width: 1.5; }
+    .network-node.english circle { fill: #30243f; }
+    .network-node.hk circle { fill: #6546a5; }
+    .network-node.tw circle { fill: #b18527; }
+    .network-node text { fill: var(--ink); font: 11px system-ui, sans-serif; pointer-events: none; }
+    .network-node.english text { font-weight: 700; }
+    .network-node.is-muted { opacity: .18; }
+    .network-node.is-selected circle { stroke: #111; stroke-width: 3; }
+    .network-node:focus-visible { outline: none; }
+    .network-node:focus-visible circle { stroke: #111; stroke-width: 3; }
+    .network-hint, .network-details { margin: 10px 0 0 !important; color: var(--muted); font-size: 13px !important; line-height: 1.5 !important; }
+    .network-details { min-height: 24px; padding: 10px 12px; border-radius: 9px; background: var(--paper); }
+    .bar-list { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(90px, 150px) 1fr 32px; align-items: center; gap: 10px; }
+    .bar-row[role="button"] { cursor: pointer; }
+    .bar-row[role="button"]:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 3px; }
+    .bar-label { overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 9px; overflow: hidden; border-radius: 9px; background: #eeeaf4; }
+    .bar-fill { height: 100%; border-radius: inherit; background: var(--green); }
+    .bar-count { color: var(--muted); font-size: 13px; text-align: right; }
+    .alphabet { display: flex; flex-wrap: wrap; gap: 7px; }
+    .letter-button { width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--green); cursor: pointer; font-size: 14px; font-weight: 750; }
+    .letter-button:hover, .letter-button:focus-visible { border-color: var(--green); background: var(--green); color: white; }
+    .letter-button:disabled { background: #f2eff6; color: #aaa2b5; cursor: not-allowed; }
+    .data-table-wrap { overflow: auto; max-height: 580px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { position: sticky; top: 0; z-index: 1; padding: 12px; background: #eee9f7; color: var(--green); text-align: left; }
+    td { max-width: 330px; padding: 11px 12px; border-top: 1px solid #eeeaf3; vertical-align: top; line-height: 1.5; }
+    tbody tr:hover { background: #f9f7fc; }
+    .table-term { color: var(--green); font-weight: 750; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .about-card { padding: 21px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .about-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .about-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .research-questions { margin: 0; padding-left: 19px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .research-questions li + li { margin-top: 7px; }
+    .ai-references { margin: 12px 0 0; padding-left: 19px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .ai-references li + li { margin-top: 9px; }
+    .translation-analysis, .codebook-card { grid-column: 1 / -1; }
+    .codebook-card, .codebook-wrap { min-width: 0; }
+    .codebook-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+    .codebook-table { min-width: 700px; }
+    .codebook-table caption { padding: 10px; color: var(--muted); text-align: left; }
+    .codebook-table td:first-child { color: var(--green); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; white-space: nowrap; }
+    .translation-table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+    .translation-table { min-width: 700px; }
+    .translation-table caption { padding: 10px; color: var(--muted); text-align: left; }
+    .translation-table tbody th { position: static; border-top: 1px solid #eeeaf3; }
+    .translation-analysis > p:last-child { margin-top: 10px; }
+    .top-match-list { margin: 10px 0 0; padding-left: 19px; }
+    .top-match-list li + li { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
+    .top-match-line { color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+    .top-match-line + .top-match-line { margin-top: 3px; }
+    .english-index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .english-index-entry { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .english-index-copy { min-width: 0; flex: 1; }
+    .english-index-expression { display: block; min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; }
+    .english-index-chinese { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+    .english-index-tags { display: flex; flex: 0 0 auto; gap: 5px; }
+    .english-index-tag { padding: 4px 6px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; }
+    .english-index-tag.tw { background: var(--orange-soft); color: #76520a; }
+    .english-index-empty { grid-column: 1 / -1; list-style: none; }
+    .feedback-panel { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .feedback-panel label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 750; }
+    .feedback-panel textarea { width: 100%; min-height: 170px; resize: vertical; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; line-height: 1.6; }
+    .feedback-panel textarea:focus { border-color: var(--green); outline: 2px solid rgba(101, 70, 165, .18); }
+    .feedback-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .feedback-status { color: var(--muted); font-size: 14px; }
+    .feedback-actions button:disabled { opacity: .55; cursor: not-allowed; }
+    footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .notice { margin-top: 15px; font-size: 13px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 760px) {
+      .shell { padding: 0 17px; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; gap: 8px; }
+      nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      nav a { padding: 8px 9px; white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 46px 0 24px; }
+      .hero-panel { min-height: 205px; }
+      .hongkong-cover, .taiwan-cover { grid-template-columns: 1fr; }
+      .hongkong-cover-content, .taiwan-cover-content { padding: 22px; }
+      .quick-search { margin-bottom: 44px; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .english-index-list { grid-template-columns: 1fr; }
+      .tool-card { min-height: auto; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .jurisdiction-grid, .viz-grid, .about-grid { grid-template-columns: 1fr; }
+      .network-card { padding: 18px; }
+      .network-control input[type="range"] { width: 155px; }
+      .result-card-head { flex-direction: column; }
+      .filter-bar select { flex: 1 1 130px; }
+      .bar-row { grid-template-columns: 105px 1fr 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#home" aria-label="HK Taiwan Legal Term Atlas home">
+        <span class="brand-mark" aria-hidden="true">法</span>
+        <span>Legal Term Atlas<small>Hong Kong × Taiwan</small></span>
+      </a>
+      <a class="corpus-shortcut" href="#home" aria-label="Your corpus overview">
+        <span class="corpus-shortcut-label">Your corpus</span>
+        <strong><span id="header-entry-count">500</span> entries</strong>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#quick-search-form">Search</a>
+        <a href="#visualize">Visualize</a>
+        <a href="#top-terms">Top terms</a>
+        <a href="#english-index">English A–Z</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#disclaimer">Disclaimer</a>
+        <a href="#references">Reference</a>
+        <a href="#browse">Browse data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell" id="home">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">A bilingual legal terminology explorer</div>
+          <h1 id="page-title">Make Your Voice Heard</h1>
+          <p class="hero-copy">One concept. Two legal vocabularies. Explore English legal expressions and their <strong>Traditional Chinese equivalents</strong> in Hong Kong and Taiwan. Search terms, compare entries, and follow the original glossary sources.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Corpus overview">
+          <div class="panel-label">Your corpus</div>
+          <div class="stat-number" id="entry-count">500</div>
+          <div class="stat-caption">matched English-language legal entries</div>
+          <div class="stat-pair">
+            <div class="stat-chip"><b>香港</b><span>Hong Kong</span></div>
+            <div class="stat-chip"><b>臺灣</b><span>Taiwan</span></div>
+            <div class="stat-chip"><b id="category-count">8</b><span>categories</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <form class="quick-search" id="quick-search-form" role="search">
+        <label class="sr-only" for="quick-query">Search legal terms</label>
+        <input id="quick-query" type="search" placeholder="Search English or Traditional Chinese terms…">
+        <button class="button-primary" type="submit">Search atlas <span aria-hidden="true">→</span></button>
+      </form>
+
+      <a class="hongkong-cover" id="hongkong-cover-link" href="#search" aria-label="Browse Hong Kong English and Traditional Chinese legal expressions">
+        <img src="assets/hong-kong-justice-cropped-2x.png" alt="Close crop of the Lady Justice statue against a blue sky">
+        <div class="hongkong-cover-content">
+          <div class="eyebrow">Hong Kong · 香港</div>
+          <h2 id="hongkong-cover-title">正義女神 · Lady Justice</h2>
+          <p>Lady Justice originates from the personification of Justice in ancient Roman art known as <em>Iustitia</em> or <em>Justitia</em>. A statue of Lady Justice, blindfolded and holding a balance and a sword, stands outside the Court of Final Appeal in Hong Kong and illustrates the Hong Kong theme of this bilingual atlas.</p>
+          <p lang="zh-Hant">正義女神源自古羅馬藝術中正義的擬人化形象，稱為 <em>Iustitia</em> 或 <em>Justitia</em>。香港終審法院外矗立著一尊正義女神像，蒙著雙眼，手持天平與寶劍，代表本雙語圖譜中的香港法律文化專題。</p>
+        </div>
+      </a>
+
+      <section class="taiwan-cover" aria-labelledby="taiwan-cover-title">
+        <a class="cover-overlay-link" id="taiwan-cover-link" href="#search" aria-label="Browse Taiwan English and Traditional Chinese legal expressions"></a>
+        <img src="assets/taiwan-xiezhi-grass.png" alt="獬豸 (Xiezhi) sculpture in a green garden">
+        <div class="taiwan-cover-content">
+          <div class="eyebrow">Taiwan · 臺灣</div>
+          <h2 id="taiwan-cover-title">獬豸 · Xiezhi</h2>
+          <p>Xiezhi is a mythical creature in Chinese culture and is known as a symbol of justice in traditional Chinese law. The Xiezhi sculpture sits atop a fountain at the Jing-Mei White Terror Memorial Park of the National Human Rights Museum in Taiwan and illustrates the Taiwan theme of this bilingual atlas.</p>
+          <p lang="zh-Hant">獬豸是中國文化中的神獸，在中國傳統法律中被視為正義的象徵。臺灣人權博物館景美園區的噴水池上矗立著獬豸雕塑，代表本雙語圖譜中的臺灣法律文化專題。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="about">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Project &amp; sources</div><h2>About this atlas</h2></div>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Research Questions</h3>
+            <ul class="research-questions">
+              <li>How are comparable legal expressions rendered in Hong Kong and Taiwan?</li>
+              <li>How do legal context and source traditions shape terminology choices?</li>
+              <li>Where might similar wording conceal differences in legal concepts?</li>
+              <li>How can translators preserve jurisdiction-specific meaning?</li>
+            </ul>
+          </article>
+          <article class="about-card">
+            <h3>Why It Matters</h3>
+            <p>Although Hong Kong and Taiwan both use Traditional Chinese, their legal systems and terminology differ. Comparing expressions helps users spot where direct translation may mislead, see jurisdictional variation, and follow sources for verification. This supports legal translation, study, research, education, and cross-border communication. The atlas is a starting point for terminology research—not a substitute for checking current law or getting legal advice.</p>
+          </article>
+          <article class="about-card">
+            <h3>Intended Audience</h3>
+            <p>This atlas is designed for legal translators and interpreters, law students, researchers and educators in comparative law or legal language, cross-border legal practitioners, and bilingual writers. It can also help readers explore terminology, but it is a research aid—not legal advice or an authoritative guide to legal equivalence.</p>
+          </article>
+          <article class="about-card">
+            <h3>User Manual</h3>
+            <p><a class="source-link" href="user-manual.html">Open the user manual</a> for instructions on searching, comparing entries, using the indexes, and exporting data.</p>
+          </article>
+          <article class="about-card">
+            <h3>Corpus Coverage</h3>
+            <p>This site is built from the supplied 500-row Hong Kong–Taiwan legal glossary workbook. Entries combine Hong Kong English expressions and Traditional Chinese terms with matched Taiwan English entries, Chinese equivalents, and legal categories.</p>
+          </article>
+          <article class="about-card">
+            <h3>Original Sources</h3>
+            <p>Each record retains the source URLs and references provided in the workbook. Hong Kong expressions are paired with Chinese expressions according to their list order; any surplus items are marked as unpaired. Use the source links to consult the original glossary resources. Similar wording does not necessarily mean that legal concepts are identical across jurisdictions.</p>
+          </article>
+          <article class="about-card">
+            <h3>AI Use &amp; References</h3>
+            <p>Generative AI tools assisted with site coding and drafting or editing some explanatory text. The 500-row glossary is based on the supplied workbook and its linked sources; AI output is not treated as an authority for legal meaning or equivalence. AI-generated content can be inaccurate, so verify terminology against the original sources and current law.</p>
+            <ul class="ai-references">
+              <li>Dahl, M., Magesh, V., Suzgun, M., &amp; Ho, D. E. (2024). “Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models.” <em>Journal of Legal Analysis, 16</em>(1), 64–93. <a class="source-link" href="https://doi.org/10.1093/jla/laae003" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/jla/laae003</a></li>
+              <li>National Institute of Standards and Technology. (2024). <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1). <a class="source-link" href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.AI.600-1</a></li>
+              <li>American Bar Association. (2024). <em>Formal Opinion 512: Generative Artificial Intelligence Tools</em>. <a class="source-link" href="https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf" target="_blank" rel="noopener noreferrer">ABA Formal Opinion 512</a></li>
+            </ul>
+          </article>
+          <article class="about-card codebook-card">
+            <h3>Codebook</h3>
+            <p>Each record aligns Hong Kong and Taiwan terminology using an exact English-phrase match after case and whitespace normalization; semicolon-delimited aliases are split before matching. The fields below preserve the workbook's content and source metadata. A blank field means the value was not supplied, not that no legal equivalent exists.</p>
+            <div class="codebook-wrap" role="region" aria-label="Atlas data codebook" tabindex="0">
+              <table class="codebook-table">
+                <caption class="sr-only">Definitions of fields in the atlas dataset</caption>
+                <thead><tr><th scope="col">Field</th><th scope="col">Definition</th></tr></thead>
+                <tbody>
+                  <tr><td>english</td><td>English expression used as the shared matching key and display label.</td></tr>
+                  <tr><td>hkHeadword</td><td>Hong Kong headword as supplied in the source workbook.</td></tr>
+                  <tr><td>hkTerms</td><td>Hong Kong English terms, phrases, or contextual expressions.</td></tr>
+                  <tr><td>hkChinese</td><td>Hong Kong Traditional Chinese renderings, aligned with the English expressions by source order where available.</td></tr>
+                  <tr><td>hkSources</td><td>Hong Kong source citations or contextual references, such as statute and section numbers.</td></tr>
+                  <tr><td>hkSourceUrls</td><td>URLs for the Hong Kong source material.</td></tr>
+                  <tr><td>taiwanTerms</td><td>Taiwan English headwords or related English expressions.</td></tr>
+                  <tr><td>taiwanChinese</td><td>Taiwan Traditional Chinese renderings, as supplied in the source record.</td></tr>
+                  <tr><td>categories</td><td>Taiwan subject-area category labels retained from the source.</td></tr>
+                  <tr><td>recordIds</td><td>Source record identifiers for Taiwan entries.</td></tr>
+                  <tr><td>taiwanSourceUrls</td><td>URLs for the Taiwan source material.</td></tr>
+                  <tr><td>matchMethod</td><td>Recorded method used to align the English expressions across the two datasets.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>English and Chinese lists are paired in source order where possible; extra items are kept as unpaired entries. A shared English expression or network link does not establish that the legal concepts are equivalent.</p>
+          </article>
+          <article class="about-card translation-analysis">
+            <h3>Translation across Hong Kong and Taiwan</h3>
+            <p>Both jurisdictions use Traditional Chinese, but their legal vocabularies reflect different legal traditions and terminology sources. The following are broad tendencies, not rules that determine every translation.</p>
+            <div class="translation-table-wrap" role="region" aria-label="Hong Kong and Taiwan translation tendencies" tabindex="0">
+              <table class="translation-table">
+                <caption class="sr-only">General tendencies in legal translation between Hong Kong and Taiwan</caption>
+                <thead><tr><th scope="col">Area</th><th scope="col">Hong Kong tendency</th><th scope="col">Taiwan tendency</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Context</th><td>Terms often appear with a specific statute, provision, or legal procedure.</td><td>Glossary terms are often organized by subject area and presented as a recognized equivalent or alternatives.</td></tr>
+                  <tr><th scope="row">Expression</th><td>A single English term may have several Chinese renderings depending on context, sometimes as a phrase.</td><td>A concise headword or set of synonyms may represent the term within a subject category.</td></tr>
+                  <tr><th scope="row">Legal concepts</th><td>Wording may track Hong Kong statutory usage and common-law concepts.</td><td>Wording may reflect Taiwan’s statutory and civil-law conceptual framework.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Translation skills:</strong> identify the legal concept and source context, check established usage in the target jurisdiction, preserve distinctions between doctrines, and flag uncertain matches rather than forcing a one-to-one equivalent. The atlas matches 500 records by English phrase, not by full doctrinal equivalence; consult the cited sources for context.</p>
+          </article>
+          <article class="about-card">
+            <h3>Credits</h3>
+            <p>Researched and designed by Olivia C. Lian</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visualize">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Data visualization</div><h2>Explore the collection</h2></div>
+          <p>Counts reflect category assignments and official Hong Kong source labels; a record can appear in more than one group.</p>
+        </div>
+        <div class="viz-grid">
+          <article class="viz-card">
+            <h3>Entries by Hong Kong category</h3>
+            <p>Based on exact, case-insensitive headword matches against the <a href="https://www.glossary.doj.gov.hk/function/generateOpenDataEC.php" target="_blank" rel="noopener noreferrer">Hong Kong Department of Justice open glossary</a>. The top 10 source labels are shown; remaining sources are grouped as Other, and unmatched headwords are identified separately.</p>
+            <div class="bar-list" id="hk-category-chart"></div>
+          </article>
+          <article class="viz-card">
+            <h3>Entries by Taiwan category</h3>
+            <p>Select a category to filter the search results. Counts reflect the corpus records assigned to each category.</p>
+            <div class="bar-list" id="category-chart"></div>
+          </article>
+          <article class="viz-card alphabet-card">
+            <h3>Headword index</h3>
+            <p>Jump to English headwords by their first letter.</p>
+            <div class="alphabet" id="alphabet"></div>
+          </article>
+          <article class="viz-card network-card" aria-labelledby="network-title">
+            <h3 id="network-title">Legal terminology network</h3>
+            <p>Explore English headwords and the Hong Kong and Taiwan Chinese terms listed on the same workbook records. Links indicate record co-occurrence, not a verified translation or legal equivalence.</p>
+            <div class="network-controls" aria-label="Network settings">
+              <label class="network-control" for="network-region">Jurisdiction
+                <select id="network-region">
+                  <option value="all">Hong Kong + Taiwan</option>
+                  <option value="hk">Hong Kong only</option>
+                  <option value="tw">Taiwan only</option>
+                </select>
+              </label>
+              <label class="network-control" for="network-top-english">Top English headwords <output id="network-top-english-value">16</output>
+                <input id="network-top-english" type="range" min="8" max="24" step="1" value="16">
+              </label>
+              <label class="network-control" for="network-max-translations">Max Chinese terms per headword / jurisdiction <output id="network-max-translations-value">2</output>
+                <input id="network-max-translations" type="range" min="1" max="3" step="1" value="2">
+              </label>
+              <label class="network-control" for="network-min-occurrence">Min record occurrences <output id="network-min-occurrence-value">1</output>
+                <input id="network-min-occurrence" type="range" min="1" max="5" step="1" value="1">
+              </label>
+              <div class="network-control-buttons">
+                <button class="button-secondary" id="network-randomize" type="button">Random</button>
+                <button class="button-secondary" id="network-top-frequency" type="button">Top Freq</button>
+              </div>
+            </div>
+            <div class="network-stats" id="network-stats" role="status" aria-live="polite"></div>
+            <div class="network-legend" aria-label="Network node legend">
+              <span><i style="background:#30243f"></i>English headword</span>
+              <span><i style="background:#6546a5"></i>Hong Kong term</span>
+              <span><i style="background:#b18527"></i>Taiwan term</span>
+            </div>
+            <div class="network-scroll" id="network-scroll">
+              <svg class="network-svg" id="term-network" viewBox="0 0 1000 620" role="img" aria-label="Interactive network of English headwords and Hong Kong and Taiwan Chinese terms">
+                <g id="network-world"></g>
+              </svg>
+            </div>
+            <p class="network-hint">Scroll to zoom. Drag the background to pan. Select a node to highlight its connections.</p>
+            <div class="network-details" id="network-details" aria-live="polite">Select a node to see its connected terms and record count.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="tool-grid" aria-label="Atlas tools">
+        <a class="tool-card" href="#search">
+          <span class="tool-icon" aria-hidden="true">⌕</span>
+          <h3>Corpus search</h3>
+          <p>Find an English term or Chinese equivalent and compare its HK and Taiwan renderings.</p>
+        </a>
+        <a class="tool-card" href="#visualize">
+          <span class="tool-icon" aria-hidden="true">▥</span>
+          <h3>Category map</h3>
+          <p>See how terms are distributed across the legal categories represented in the workbook.</p>
+        </a>
+        <a class="tool-card" href="#browse">
+          <span class="tool-icon" aria-hidden="true">▤</span>
+          <h3>Data browser</h3>
+          <p>Browse and export filtered entries with their category, Chinese terms, and source records.</p>
+        </a>
+      </section>
+    </div>
+
+    <section class="section" id="search">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Search &amp; context</div><h2>Find a legal expression</h2></div>
+          <p>Search across English and Traditional Chinese terms, including the variant expressions recorded in the source workbook.</p>
+        </div>
+        <div class="filter-bar">
+          <label class="sr-only" for="query">Search English or Traditional Chinese terms</label>
+          <input id="query" type="search" placeholder="Search English or Traditional Chinese terms…">
+          <label class="sr-only" for="jurisdiction">Filter jurisdiction</label>
+          <select id="jurisdiction">
+            <option value="all">Hong Kong + Taiwan</option>
+            <option value="hk">Hong Kong only</option>
+            <option value="tw">Taiwan only</option>
+          </select>
+          <label class="sr-only" for="category">Filter category</label>
+          <select id="category"><option value="">All categories</option></select>
+          <button class="button-secondary" id="export-button" type="button">Export CSV</button>
+        </div>
+        <div class="result-meta"><span id="result-count" aria-live="polite"></span><span>Showing matched records</span></div>
+        <div class="results" id="results" aria-live="polite"></div>
+        <div class="more-row"><button class="button-secondary" id="more-results" type="button" hidden>Show more results</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="top-terms">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Repeated expressions</div><h2>Top Hong Kong Chinese expressions</h2></div>
+          <p>Ranked by repeated Hong Kong Traditional Chinese expressions paired with English terms in the source-list order. Counts reflect workbook occurrences, not general corpus frequency.</p>
+        </div>
+        <p class="notice">Expand a row to see its Hong Kong English expression and the Taiwan fields on the matched workbook record. Taiwan English and Chinese fields are shown as supplied and are not presented as direct equivalents.</p>
+        <div class="data-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Hong Kong Traditional Chinese</th><th scope="col">Count</th><th scope="col">Matched Hong Kong–Taiwan records</th></tr></thead>
+            <tbody id="top-term-body"></tbody>
+          </table>
+        </div>
+        <div class="section-heading">
+          <div><div class="eyebrow">Repeated expressions</div><h2>Top Taiwan Chinese expressions</h2></div>
+          <p>Ranked by repeated Taiwan Traditional Chinese expressions in the supplied glossary fields. Counts reflect workbook occurrences, not general corpus frequency.</p>
+        </div>
+        <p class="notice">Expand a row to see the Taiwan English and Chinese fields and subject category for each matched record. Matching English phrases does not establish that the legal concepts are equivalent.</p>
+        <div class="data-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Taiwan Traditional Chinese</th><th scope="col">Count</th><th scope="col">Matched Taiwan records</th></tr></thead>
+            <tbody id="top-taiwan-term-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="english-index">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Alphabetical index</div><h2>All English expressions</h2></div>
+          <p>Distinct English expressions from the Hong Kong and Taiwan fields, sorted alphabetically, with the Traditional Chinese equivalents supplied for each jurisdiction. Repeated expressions appear once and are tagged by jurisdiction.</p>
+        </div>
+        <div class="filter-bar">
+          <label class="sr-only" for="english-index-query">Filter English or Traditional Chinese expressions</label>
+          <input id="english-index-query" type="search" placeholder="Filter English or Traditional Chinese expressions…">
+          <label class="sr-only" for="english-index-region">Filter by jurisdiction</label>
+          <select id="english-index-region">
+            <option value="all">Hong Kong + Taiwan</option>
+            <option value="hk">Hong Kong</option>
+            <option value="tw">Taiwan</option>
+          </select>
+          <button class="button-secondary" id="english-index-export" type="button">Export CSV</button>
+        </div>
+        <div class="result-meta"><span id="english-index-count" aria-live="polite"></span><span>Sorted A–Z · repeated forms are deduplicated</span></div>
+        <ul class="english-index-list" id="english-index-list" aria-live="polite"></ul>
+        <div class="more-row"><button class="button-secondary" id="english-index-more" type="button" hidden>Show more expressions</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="browse">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Interactive data grid</div><h2>Browse the entries</h2></div>
+          <p>The table follows your current search and filters. Export the same filtered set as a CSV file for further analysis.</p>
+        </div>
+        <div class="result-meta"><span id="table-count"></span><span>Use Search &amp; Context above to filter</span></div>
+        <div class="data-table-wrap">
+          <table>
+            <thead><tr><th scope="col">English headword</th><th scope="col" class="hk-filter-extra">Hong Kong English ↔ 繁體中文</th><th scope="col" class="tw-filter-extra">Taiwan English ↔ 繁體中文</th><th scope="col" class="jurisdiction-filter-extra">Taiwan category</th></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="more-row"><button class="button-secondary" id="more-table" type="button" hidden>Show more rows</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Help improve the atlas</div><h2>Tell me your feedback</h2></div>
+          <p>Share a correction, suggest an improvement, or leave a comment. Submitted feedback is stored only in this browser. Use Export feedback CSV to download saved submissions; nothing is sent to a server.</p>
+        </div>
+        <div class="feedback-panel">
+          <label for="feedback-message">Your feedback</label>
+          <textarea id="feedback-message" placeholder="Type your feedback here…"></textarea>
+          <div class="feedback-actions">
+            <button class="button-primary" id="submit-feedback" type="button">Submit feedback</button>
+            <button class="button-secondary" id="export-feedback" type="button" disabled>Export feedback CSV</button>
+            <button class="button-secondary" id="copy-feedback" type="button">Copy feedback</button>
+            <button class="button-secondary" id="clear-feedback" type="button">Clear draft</button>
+            <span class="feedback-status" id="feedback-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="disclaimer">
+      <div class="shell">
+        <div class="section-heading disclaimer-heading">
+          <div><div class="eyebrow">Important information</div><h2>Disclaimer</h2></div>
+          <p class="disclaimer-copy">
+            <span>This atlas is for general information and terminology research only; it is not legal advice and does not determine legal rights or obligations. Entries are drawn from the supplied workbook and glossary sources and may be incomplete, outdated, or context-dependent. Similar wording across Hong Kong and Taiwan does not guarantee equivalent legal meaning. Consult current legislation, official sources, and a qualified legal professional before relying on any entry.</span>
+            <span lang="zh-Hant">本圖譜僅供一般資訊及法律術語研究之用，並不構成法律意見，亦不對任何法律權利或義務作出判定。條目取自所提供的工作簿及詞彙表來源，內容可能不完整、已過時，或須視乎具體語境而定。香港與臺灣的用語相似，並不代表其法律含義相同。在依賴任何條目前，請查閱現行法例及官方資料，並諮詢合資格的法律專業人士。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="references">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">Reference</div><h2>Further reading</h2></div>
+          <p>Sources related to the locations and images featured in the Hong Kong and Taiwan covers.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Hong Kong Court of Final Appeal</h3>
+            <p><a class="source-link" href="https://www.hkcfa.hk/tc/visiting/cfa_building/CFAB_PhotoGallery/index_id_15.html" target="_blank" rel="noopener noreferrer">終審法院 - 終審法院大樓 — 圖片集</a></p>
+          </article>
+          <article class="about-card">
+            <h3>Jing-Mei White Terror Memorial Park</h3>
+            <p><a class="source-link" href="https://en.wikipedia.org/wiki/Jing-Mei_White_Terror_Memorial_Park" target="_blank" rel="noopener noreferrer">Jing-Mei White Terror Memorial Park</a></p>
+          </article>
+          <article class="about-card">
+            <h3>Hong Kong Department of Justice</h3>
+            <p><a class="source-link" href="https://www.doj.gov.hk/en/home/index.html" target="_blank" rel="noopener noreferrer">Department of Justice - Home</a><br><a class="source-link" href="https://www.glossary.doj.gov.hk/" target="_blank" rel="noopener noreferrer">Combined DoJ Glossaries of Legal Terms</a></p>
+          </article>
+          <article class="about-card">
+            <h3>Taiwan Legal Terms Network</h3>
+            <p><a class="source-link" href="https://terms.naer.edu.tw/" target="_blank" rel="noopener noreferrer">樂詞網</a><br><a class="source-link" href="https://terms.naer.edu.tw/download/1/?refine=1&amp;query_term=%E6%B3%95%E5%BE%8B&amp;page=1&amp;page_size=100&amp;order_by=content" target="_blank" rel="noopener noreferrer">Legal term data download (法律)</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>HK–Taiwan Legal Term Atlas · Built from the supplied glossary workbook</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="hk-source-categories.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const records = Array.isArray(window.GLOSSARY_DATA) ? window.GLOSSARY_DATA : [];
+      const hkSourceCategories = Array.isArray(window.HK_SOURCE_CATEGORIES) ? window.HK_SOURCE_CATEGORIES : [];
+      const byId = (id) => document.getElementById(id);
+      const queryInput = byId("query");
+      const jurisdictionSelect = byId("jurisdiction");
+      const categorySelect = byId("category");
+      const resultList = byId("results");
+      const tableBody = byId("table-body");
+      let matchedRecords = [];
+      let resultLimit = 24;
+      let tableLimit = 60;
+      let activeLetter = "";
+      let activeHkCategory = "";
+      let englishIndexLimit = 100;
+      let feedbackAction = 0;
+
+      const clean = (values) => (Array.isArray(values) ? values : []).filter(Boolean);
+      const joined = (values) => clean(values).join(" · ") || "—";
+      const expressions = (values) => clean(values).flatMap((value) =>
+        String(value).split(/\s*;\s*/).map((expression) => expression.trim()).filter(Boolean)
+      );
+      const sourceGroups = (values) => Array.isArray(values)
+        ? values.map((value) => String(value || "").trim())
+        : [];
+      const normalizeSearchText = (value) => String(value || "")
+        .normalize("NFC")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLocaleLowerCase();
+      const matchingPairs = (englishValues, chineseValues, query) => {
+        const englishGroups = sourceGroups(englishValues);
+        const chineseGroups = sourceGroups(chineseValues);
+        const search = normalizeSearchText(query);
+        const pairs = [];
+        for (let i = 0; i < Math.max(englishGroups.length, chineseGroups.length); i += 1) {
+          const chinese = chineseGroups[i] || "";
+          const english = expressions(englishGroups[i] ? [englishGroups[i]] : []);
+          const groupPairs = english.length
+            ? english.map((expression) => ({ english: expression, chinese }))
+            : [{ english: "", chinese }];
+          for (const pair of groupPairs) {
+            if (!search || normalizeSearchText(pair.english).includes(search) || normalizeSearchText(pair.chinese).includes(search)) {
+              pairs.push(pair);
+            }
+          }
+        }
+        return pairs;
+      };
+      const pairsForRecord = (record, region, query) => {
+        const pairs = region === "hk"
+          ? matchingPairs(record.hkTerms, record.hkChinese, query)
+          : matchingPairs(record.taiwanTerms, record.taiwanChinese, query);
+        const search = normalizeSearchText(query);
+        if (region === "hk" && search && !pairs.length) {
+          const headword = [record.english, record.hkHeadword].find((value) =>
+            normalizeSearchText(value).includes(search)
+          );
+          if (headword) return [{ english: headword, chinese: "" }];
+        }
+        return pairs;
+      };
+      const buildEnglishIndex = () => {
+        const index = new Map();
+        const add = (value, region, rowIndex, chinese) => {
+          const expression = String(value || "").trim().replace(/\s+/g, " ");
+          if (!expression) return;
+          const key = expression.toLocaleLowerCase();
+          if (!index.has(key)) {
+            index.set(key, {
+              expression,
+              hkRows: new Set(),
+              twRows: new Set(),
+              hkChinese: new Set(),
+              twChinese: new Set()
+            });
+          }
+          const entry = index.get(key);
+          entry[region].add(rowIndex);
+          if (chinese) entry[region === "hkRows" ? "hkChinese" : "twChinese"].add(chinese);
+        };
+        const addSourceGroups = (englishValues, chineseValues, region, rowIndex) => {
+          const englishGroups = sourceGroups(englishValues);
+          const chineseGroups = sourceGroups(chineseValues);
+          englishGroups.forEach((group, groupIndex) => {
+            expressions(group ? [group] : []).forEach((value) =>
+              add(value, region, rowIndex, chineseGroups[groupIndex] || "")
+            );
+          });
+        };
+        records.forEach((record, rowIndex) => {
+          addSourceGroups(record.hkTerms, record.hkChinese, "hkRows", rowIndex);
+          addSourceGroups(record.taiwanTerms, record.taiwanChinese, "twRows", rowIndex);
+          [record.english, record.hkHeadword].forEach((value) => add(value, "hkRows", rowIndex, ""));
+        });
+        return [...index.values()].sort((a, b) =>
+          a.expression.localeCompare(b.expression, "en", { sensitivity: "base" }) ||
+          (a.expression < b.expression ? -1 : a.expression > b.expression ? 1 : 0)
+        );
+      };
+      const englishIndex = buildEnglishIndex();
+      const fieldsFor = (record, jurisdiction) => {
+        const hk = [record.english, record.hkHeadword, ...expressions(record.hkTerms), ...expressions(record.hkChinese)];
+        const tw = [...expressions(record.taiwanTerms), ...expressions(record.taiwanChinese)];
+        return jurisdiction === "hk" ? hk : jurisdiction === "tw" ? tw : [...hk, ...tw];
+      };
+      const safeLink = (url, label) => {
+        if (typeof url !== "string") return null;
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+          const link = document.createElement("a");
+          link.className = "source-link";
+          link.href = parsed.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = label;
+          return link;
+        } catch {
+          return null;
+        }
+      };
+      const appendLine = (parent, className, value) => {
+        const line = document.createElement("div");
+        line.className = className;
+        line.textContent = value;
+        parent.appendChild(line);
+      };
+      const pairSummary = (pairs) => {
+        return pairs.map((pair) => {
+          if (pair.english && pair.chinese) return pair.english + " — " + pair.chinese;
+          if (pair.english) return "Unpaired English: " + pair.english;
+          return "Unpaired Chinese: " + pair.chinese;
+        }).join(" | ") || "—";
+      };
+      const appendPairs = (parent, pairs) => {
+        const list = document.createElement("div");
+        list.className = "pair-list";
+        const header = document.createElement("div");
+        header.className = "pair-row";
+        appendLine(header, "pair-cell pair-header", "English expression");
+        appendLine(header, "pair-cell pair-header", "Traditional Chinese");
+        list.appendChild(header);
+        for (const pair of pairs) {
+          const hasEnglish = Boolean(pair.english);
+          const hasChinese = Boolean(pair.chinese);
+          const row = document.createElement("div");
+          row.className = "pair-row";
+          appendLine(row, "pair-cell" + (hasEnglish && !hasChinese ? " pair-unmatched" : ""), pair.english || "—");
+          appendLine(row, "pair-cell" + (hasChinese && !hasEnglish ? " pair-unmatched" : ""), pair.chinese || "—");
+          if (!hasEnglish || !hasChinese) {
+            appendLine(row, "pair-note", hasEnglish ? "No Chinese expression at this position" : "No English expression at this position");
+          }
+          list.appendChild(row);
+        }
+        parent.appendChild(list);
+        appendLine(parent, "pair-method", "English variants in the same source entry share its Traditional Chinese expression; entries without a source pairing are marked.");
+      };
+      const makeCard = (record) => {
+        const card = document.createElement("article");
+        card.className = "result-card";
+        const head = document.createElement("div");
+        head.className = "result-card-head";
+        const titleBox = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = record.english || (jurisdictionSelect.value === "hk" ? record.hkHeadword : "") || "Untitled entry";
+        titleBox.appendChild(title);
+        const headword = document.createElement("div");
+        headword.className = "headword";
+        headword.textContent = "Hong Kong headword: " + (record.hkHeadword || "—");
+        if (jurisdictionSelect.value !== "tw") titleBox.appendChild(headword);
+        head.appendChild(titleBox);
+        const badge = document.createElement("span");
+        badge.className = "category-badge";
+        badge.textContent = joined(record.categories);
+        if (jurisdictionSelect.value === "all") head.appendChild(badge);
+        card.appendChild(head);
+
+        const jurisdictions = document.createElement("div");
+        jurisdictions.className = "jurisdiction-grid";
+        const query = queryInput.value.trim();
+        const jurisdiction = jurisdictionSelect.value;
+        [
+          { title: "Hong Kong", region: "hk", cls: "jurisdiction" },
+          { title: "Taiwan", region: "tw", cls: "jurisdiction tw" }
+        ].forEach((item) => {
+          if (jurisdiction !== "all" && jurisdiction !== item.region) return;
+          const pairs = pairsForRecord(record, item.region, query);
+          if (query && !pairs.length) return;
+          const panel = document.createElement("div");
+          panel.className = item.cls;
+          appendLine(panel, "jurisdiction-title", item.title);
+          appendPairs(panel, pairs);
+          jurisdictions.appendChild(panel);
+        });
+        if (jurisdictions.childElementCount) card.appendChild(jurisdictions);
+        const sources = document.createElement("div");
+        sources.className = "source-row";
+        if (jurisdiction !== "tw") clean(record.hkSourceUrls).forEach((url, i) => {
+          const link = safeLink(url, "Hong Kong source" + (record.hkSourceUrls.length > 1 ? " " + (i + 1) : ""));
+          if (link) sources.appendChild(link);
+        });
+        if (jurisdiction !== "hk") clean(record.taiwanSourceUrls).forEach((url, i) => {
+          const link = safeLink(url, "Taiwan source" + (record.taiwanSourceUrls.length > 1 ? " " + (i + 1) : ""));
+          if (link) sources.appendChild(link);
+        });
+        if (sources.childElementCount) card.appendChild(sources);
+        return card;
+      };
+      const matches = () => {
+        const query = normalizeSearchText(queryInput.value);
+        const jurisdiction = jurisdictionSelect.value;
+        const category = categorySelect.value;
+        return records.filter((record, rowIndex) => {
+          const categoryMatch = !category || clean(record.categories).includes(category);
+          const hkCategoryMatch = !activeHkCategory || clean(hkSourceCategories[rowIndex]).includes(activeHkCategory);
+          const textMatch = !query || fieldsFor(record, jurisdiction).some((value) => normalizeSearchText(value).includes(query));
+          const headword = String(record.english || record.hkHeadword || "").trim().toLocaleUpperCase();
+          const letterMatch = !activeLetter || headword.startsWith(activeLetter);
+          return categoryMatch && hkCategoryMatch && textMatch && letterMatch;
+        }).sort((a, b) => String(a.english || "").localeCompare(String(b.english || "")));
+      };
+      const renderResults = () => {
+        matchedRecords = matches();
+        resultList.replaceChildren();
+        matchedRecords.slice(0, resultLimit).forEach((record) => resultList.appendChild(makeCard(record)));
+        byId("result-count").textContent = matchedRecords.length + (matchedRecords.length === 1 ? " matching entry" : " matching entries") + (activeLetter ? " · Headwords: " + activeLetter : "");
+        byId("more-results").hidden = matchedRecords.length <= resultLimit;
+        if (!matchedRecords.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No entries match those search terms. Try a broader query or clear a filter.";
+          resultList.appendChild(empty);
+        }
+        renderTable();
+      };
+      const renderTable = () => {
+        tableBody.replaceChildren();
+        const query = queryInput.value.trim();
+        const jurisdiction = jurisdictionSelect.value;
+        const hkOnly = jurisdiction === "hk";
+        const twOnly = jurisdiction === "tw";
+        document.querySelectorAll(".hk-filter-extra").forEach((cell) => { cell.hidden = twOnly; });
+        document.querySelectorAll(".tw-filter-extra").forEach((cell) => { cell.hidden = hkOnly; });
+        document.querySelectorAll(".jurisdiction-filter-extra").forEach((cell) => { cell.hidden = jurisdiction !== "all"; });
+        matchedRecords.slice(0, tableLimit).forEach((record) => {
+          const row = document.createElement("tr");
+          const cells = [{ text: record.english || "—", cls: "table-term" }];
+          if (!twOnly) cells.push({ text: pairSummary(pairsForRecord(record, "hk", query)) });
+          if (!hkOnly) cells.push({ text: pairSummary(pairsForRecord(record, "tw", query)) });
+          if (jurisdiction === "all") cells.push({ text: joined(record.categories) });
+          cells.forEach((cell) => {
+            const td = document.createElement("td");
+            td.textContent = cell.text;
+            if (cell.cls) td.className = cell.cls;
+            row.appendChild(td);
+          });
+          tableBody.appendChild(row);
+        });
+        byId("table-count").textContent = "Showing " + Math.min(tableLimit, matchedRecords.length) + " of " + matchedRecords.length + " entries";
+        byId("more-table").hidden = matchedRecords.length <= tableLimit;
+      };
+      const renderTopTerms = (region, bodyId) => {
+        const isHongKong = region === "hk";
+        const topExpressions = new Map();
+        const addExpression = (expression, example) => {
+          if (!expression) return;
+          if (!topExpressions.has(expression)) topExpressions.set(expression, { expression, count: 0, examples: [] });
+          const entry = topExpressions.get(expression);
+          entry.count += 1;
+          entry.examples.push(example);
+        };
+        records.forEach((record) => {
+          if (isHongKong) {
+            const english = clean(record.hkTerms);
+            const chinese = clean(record.hkChinese);
+            for (let i = 0; i < Math.min(english.length, chinese.length); i += 1) {
+              addExpression(chinese[i].trim(), {
+                hkEnglish: expressions([english[i]]),
+                hkHeadword: record.hkHeadword || record.english || "—",
+                taiwanEnglish: clean(record.taiwanTerms),
+                taiwanChinese: clean(record.taiwanChinese)
+              });
+            }
+            return;
+          }
+          clean(record.taiwanChinese).flatMap((value) =>
+            String(value).split(/\s*[;；]\s*/).map((expression) => expression.trim()).filter(Boolean)
+          ).forEach((expression) => addExpression(expression, record));
+        });
+        const top = [...topExpressions.values()]
+          .sort((a, b) => b.count - a.count || a.expression.localeCompare(b.expression, "zh-Hant"))
+          .slice(0, 10);
+        const body = byId(bodyId);
+        body.replaceChildren();
+        top.forEach((entry) => {
+          const row = document.createElement("tr");
+          const expressionCell = document.createElement("td");
+          expressionCell.textContent = entry.expression;
+          expressionCell.className = "table-term";
+          row.appendChild(expressionCell);
+          const countCell = document.createElement("td");
+          countCell.textContent = String(entry.count);
+          row.appendChild(countCell);
+          const detailCell = document.createElement("td");
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "View " + entry.examples.length + " matched record" + (entry.examples.length === 1 ? "" : "s");
+          details.appendChild(summary);
+          const list = document.createElement("ul");
+          list.className = "top-match-list";
+          entry.examples.forEach((example) => {
+            const item = document.createElement("li");
+            if (isHongKong) {
+              example.hkEnglish.forEach((english) => {
+                appendLine(item, "top-match-line", "Hong Kong: " + english + " ↔ " + entry.expression + " (headword: " + example.hkHeadword + ")");
+              });
+              appendLine(item, "top-match-line", "Taiwan English–Traditional Chinese fields: " + pairSummary(matchingPairs(example.taiwanEnglish, example.taiwanChinese, "")));
+            } else {
+              appendLine(item, "top-match-line", "Taiwan English–Traditional Chinese fields: " + pairSummary(matchingPairs(example.taiwanTerms, example.taiwanChinese, "")));
+              appendLine(item, "top-match-line", "Taiwan category: " + joined(example.categories));
+            }
+            list.appendChild(item);
+          });
+          details.appendChild(list);
+          detailCell.appendChild(details);
+          row.appendChild(detailCell);
+          body.appendChild(row);
+        });
+      };
+      const getFilteredEnglishIndex = () => {
+        const query = normalizeSearchText(byId("english-index-query").value);
+        const region = byId("english-index-region").value;
+        return englishIndex.filter((entry) => {
+          const searchText = normalizeSearchText([entry.expression, ...entry.hkChinese, ...entry.twChinese].join(" "));
+          const textMatch = !query || searchText.includes(query);
+          const regionMatch = region === "all" || entry[region === "hk" ? "hkRows" : "twRows"].size > 0;
+          return textMatch && regionMatch;
+        });
+      };
+      const renderEnglishIndex = () => {
+        const filtered = getFilteredEnglishIndex();
+        const list = byId("english-index-list");
+        list.replaceChildren();
+        filtered.slice(0, englishIndexLimit).forEach((entry) => {
+          const item = document.createElement("li");
+          item.className = "english-index-entry";
+          const copy = document.createElement("div");
+          copy.className = "english-index-copy";
+          const expression = document.createElement("span");
+          expression.className = "english-index-expression";
+          expression.textContent = entry.expression;
+          copy.appendChild(expression);
+          const chinese = document.createElement("span");
+          chinese.className = "english-index-chinese";
+          const translations = [];
+          if (entry.hkRows.size) {
+            translations.push("HK Traditional Chinese: " + ([...entry.hkChinese].join(" · ") || "Not supplied in the workbook"));
+          }
+          if (entry.twRows.size) {
+            translations.push("Taiwan Traditional Chinese: " + ([...entry.twChinese].join(" · ") || "Not supplied in the workbook"));
+          }
+          chinese.textContent = translations.join(" | ") || "No Traditional Chinese expression supplied in the workbook";
+          copy.appendChild(chinese);
+          item.appendChild(copy);
+          const tags = document.createElement("span");
+          tags.className = "english-index-tags";
+          if (entry.hkRows.size) {
+            const tag = document.createElement("span");
+            tag.className = "english-index-tag";
+            tag.textContent = "HK " + entry.hkRows.size;
+            tag.title = entry.hkRows.size + " Hong Kong workbook records";
+            tags.appendChild(tag);
+          }
+          if (entry.twRows.size) {
+            const tag = document.createElement("span");
+            tag.className = "english-index-tag tw";
+            tag.textContent = "TW " + entry.twRows.size;
+            tag.title = entry.twRows.size + " Taiwan workbook records";
+            tags.appendChild(tag);
+          }
+          item.appendChild(tags);
+          list.appendChild(item);
+        });
+        if (!filtered.length) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state english-index-empty";
+          empty.textContent = "No English expressions match this filter.";
+          list.appendChild(empty);
+        }
+        byId("english-index-count").textContent = "Showing " + Math.min(englishIndexLimit, filtered.length) + " of " + filtered.length + " distinct expressions";
+        byId("english-index-more").hidden = filtered.length <= englishIndexLimit;
+      };
+      const downloadCsv = (filename, columns, rows) => {
+        const csv = [columns, ...rows].map((row) => row.map((value) => '"' + String(value).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+        const blob = new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.hidden = true;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      const feedbackStorageKey = "hk-taiwan-legal-atlas-feedback-v1";
+      const readFeedbackEntries = () => {
+        const saved = window.localStorage.getItem(feedbackStorageKey);
+        if (!saved) return [];
+        const entries = JSON.parse(saved);
+        if (!Array.isArray(entries) || !entries.every((entry) =>
+          entry && typeof entry.submittedAt === "string" && typeof entry.message === "string"
+        )) {
+          throw new Error("Saved feedback has an invalid format.");
+        }
+        return entries;
+      };
+      const refreshFeedbackExportButton = () => {
+        try {
+          byId("export-feedback").disabled = readFeedbackEntries().length === 0;
+          return true;
+        } catch (error) {
+          byId("export-feedback").disabled = true;
+          byId("feedback-status").textContent = "Unable to access saved feedback in this browser.";
+          return false;
+        }
+      };
+      const renderCharts = () => {
+        const renderBarChart = (chartId, counts, labelFor, onSelect) => {
+          const chart = byId(chartId);
+          chart.replaceChildren();
+          const max = Math.max(1, ...counts.values());
+          [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([name, count]) => {
+            const row = document.createElement("div");
+            row.className = "bar-row";
+            const label = document.createElement("span");
+            label.className = "bar-label";
+            label.title = name;
+            label.textContent = labelFor(name);
+            const track = document.createElement("div");
+            track.className = "bar-track";
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = (count / max * 100) + "%";
+            track.appendChild(fill);
+            const total = document.createElement("span");
+            total.className = "bar-count";
+            total.textContent = String(count);
+            row.append(label, track, total);
+            row.setAttribute("role", "button");
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("aria-label", "Filter by " + name + ", " + count + " entries");
+            const filter = () => {
+              onSelect(name);
+              resultLimit = 24;
+              tableLimit = 60;
+              renderResults();
+              document.getElementById("search").scrollIntoView();
+            };
+            row.addEventListener("click", filter);
+            row.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                filter();
+              }
+            });
+            chart.appendChild(row);
+          });
+        };
+        const hkCounts = new Map();
+        records.forEach((record, rowIndex) => clean(hkSourceCategories[rowIndex]).forEach((source) => {
+          hkCounts.set(source, (hkCounts.get(source) || 0) + 1);
+        }));
+        renderBarChart("hk-category-chart", hkCounts, (name) => name, (name) => {
+          jurisdictionSelect.value = "hk";
+          categorySelect.value = "";
+          activeHkCategory = name;
+        });
+
+        const taiwanCounts = new Map();
+        records.forEach((record) => clean(record.categories).forEach((category) => {
+          taiwanCounts.set(category, (taiwanCounts.get(category) || 0) + 1);
+        }));
+        renderBarChart("category-chart", taiwanCounts, (name) => name.replace(/^法律學名詞-/, ""), (name) => {
+          jurisdictionSelect.value = "tw";
+          categorySelect.value = name;
+          activeHkCategory = "";
+        });
+        const letterCounts = new Map();
+        records.forEach((record) => {
+          const letter = String(record.english || record.hkHeadword || "").trim().charAt(0).toUpperCase();
+          if (letter) letterCounts.set(letter, (letterCounts.get(letter) || 0) + 1);
+        });
+        const alphabet = byId("alphabet");
+        alphabet.replaceChildren();
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((letter) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "letter-button";
+          button.textContent = letter;
+          button.disabled = !letterCounts.has(letter);
+          button.title = (letterCounts.get(letter) || 0) + " headwords";
+          button.addEventListener("click", () => {
+            queryInput.value = "";
+            activeLetter = letter;
+            activeHkCategory = "";
+            jurisdictionSelect.value = "all";
+            categorySelect.value = "";
+            resultLimit = 24;
+            tableLimit = 60;
+            renderResults();
+            document.getElementById("search").scrollIntoView();
+          });
+          alphabet.appendChild(button);
+        });
+      };
+      const networkSvg = byId("term-network");
+      const networkWorld = byId("network-world");
+      let networkState = { nodes: [], edges: [] };
+      let networkSelectedNodeId = "";
+      let networkRandomized = false;
+      let networkTransform = { x: 0, y: 0, scale: 1 };
+      let networkPanStart = null;
+      const networkTerms = (values) => clean(values).flatMap((value) =>
+        String(value).split(/\s*[;；]\s*/).map((term) => term.trim()).filter(Boolean)
+      );
+      const svgElement = (tag, attributes) => {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attributes || {}).forEach(([name, value]) => element.setAttribute(name, String(value)));
+        return element;
+      };
+      const renderNetwork = () => {
+        const region = byId("network-region").value;
+        const topLimit = Number(byId("network-top-english").value);
+        const maxTerms = Number(byId("network-max-translations").value);
+        const minOccurrence = Number(byId("network-min-occurrence").value);
+        const edgeMap = new Map();
+        records.forEach((record) => {
+          const englishLabel = String(record.english || record.hkHeadword || "").trim();
+          if (!englishLabel) return;
+          const englishId = "en:" + normalizeSearchText(englishLabel);
+          const addTerms = (jurisdiction, values) => {
+            const terms = new Map();
+            networkTerms(values).forEach((term) => {
+              const termId = jurisdiction + ":" + normalizeSearchText(term);
+              if (!terms.has(termId)) terms.set(termId, term);
+            });
+            terms.forEach((termLabel, termId) => {
+              const key = englishId + "|" + termId;
+              if (!edgeMap.has(key)) {
+                edgeMap.set(key, { englishId, englishLabel, termId, termLabel, jurisdiction, count: 0 });
+              }
+              edgeMap.get(key).count += 1;
+            });
+          };
+          if (region !== "tw") addTerms("hk", record.hkChinese);
+          if (region !== "hk") addTerms("tw", record.taiwanChinese);
+        });
+
+        const eligibleEdges = [...edgeMap.values()].filter((edge) => edge.count >= minOccurrence);
+        const englishWeights = new Map();
+        eligibleEdges.forEach((edge) => englishWeights.set(
+          edge.englishId,
+          (englishWeights.get(edge.englishId) || 0) + edge.count
+        ));
+        const topEnglish = [...englishWeights.entries()]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .slice(0, topLimit);
+        const selectedEdges = [];
+        topEnglish.forEach(([englishId]) => {
+          const edges = eligibleEdges.filter((edge) => edge.englishId === englishId);
+          ["hk", "tw"].forEach((jurisdiction) => {
+            selectedEdges.push(...edges
+              .filter((edge) => edge.jurisdiction === jurisdiction)
+              .sort((a, b) => b.count - a.count || a.termLabel.localeCompare(b.termLabel, "zh-Hant"))
+              .slice(0, maxTerms));
+          });
+        });
+
+        const nodeMap = new Map();
+        const addNode = (id, type, label, weight) => {
+          if (!nodeMap.has(id)) nodeMap.set(id, { id, type, label, weight: 0, x: 0, y: 0 });
+          nodeMap.get(id).weight += weight;
+        };
+        selectedEdges.forEach((edge) => {
+          addNode(edge.englishId, "english", edge.englishLabel, edge.count);
+          addNode(edge.termId, edge.jurisdiction, edge.termLabel, edge.count);
+          edge.source = edge.englishId;
+          edge.target = edge.termId;
+        });
+        const nodes = [...nodeMap.values()];
+        const groups = {
+          english: nodes.filter((node) => node.type === "english"),
+          hk: nodes.filter((node) => node.type === "hk"),
+          tw: nodes.filter((node) => node.type === "tw")
+        };
+        const shuffle = (items) => {
+          for (let i = items.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+          }
+          return items;
+        };
+        Object.values(groups).forEach((group) => {
+          group.sort((a, b) => b.weight - a.weight || a.label.localeCompare(b.label, "zh-Hant"));
+          if (networkRandomized) shuffle(group);
+        });
+        const rows = Math.max(groups.english.length, groups.hk.length, groups.tw.length);
+        const height = Math.max(620, rows * 20 + 90);
+        const columns = [
+          { key: "english", x: 180, label: "ENGLISH HEADWORDS", anchor: "end", labelX: 165, maxChars: 22 },
+          { key: "hk", x: 470, label: "HONG KONG TERMS", anchor: "start", labelX: 482, maxChars: 18 },
+          { key: "tw", x: 790, label: "TAIWAN TERMS", anchor: "start", labelX: 802, maxChars: 18 }
+        ];
+        columns.forEach((column) => {
+          const group = groups[column.key];
+          group.forEach((node, index) => {
+            node.x = column.x;
+            node.y = group.length === 1 ? height / 2 : 55 + index * (height - 110) / (group.length - 1);
+          });
+        });
+        const nodeById = new Map(nodes.map((node) => [node.id, node]));
+        networkState = { nodes, nodeById, edges: selectedEdges };
+        networkSelectedNodeId = "";
+        networkTransform = { x: 0, y: 0, scale: 1 };
+        networkSvg.setAttribute("viewBox", "0 0 1000 " + height);
+        networkWorld.replaceChildren();
+        networkWorld.setAttribute("transform", "translate(0 0) scale(1)");
+
+        columns.forEach((column) => {
+          const heading = svgElement("text", { x: column.labelX, y: 28, class: "network-column-label", "text-anchor": column.anchor });
+          heading.textContent = column.label;
+          networkWorld.appendChild(heading);
+        });
+        selectedEdges.forEach((edge) => {
+          const source = nodeById.get(edge.source);
+          const target = nodeById.get(edge.target);
+          const path = svgElement("path", {
+            class: "network-edge " + edge.jurisdiction,
+            "data-source": edge.source,
+            "data-target": edge.target,
+            d: "M " + source.x + " " + source.y + " C " + (source.x + 115) + " " + source.y + ", " + (target.x - 115) + " " + target.y + ", " + target.x + " " + target.y,
+            "stroke-width": Math.min(5, 1 + Math.sqrt(edge.count))
+          });
+          const title = svgElement("title");
+          title.textContent = edge.englishLabel + " — " + edge.termLabel + " (" + edge.count + " workbook record" + (edge.count === 1 ? "" : "s") + ")";
+          path.appendChild(title);
+          networkWorld.appendChild(path);
+        });
+        const truncate = (value, limit) => value.length > limit ? value.slice(0, limit - 1) + "…" : value;
+        nodes.forEach((node) => {
+          const column = columns.find((item) => item.key === node.type);
+          const group = svgElement("g", {
+            class: "network-node " + node.type,
+            "data-node-id": node.id,
+            role: "button",
+            tabindex: "0",
+            "aria-label": node.label + ", " + node.weight + " linked workbook record occurrence" + (node.weight === 1 ? "" : "s")
+          });
+          const circle = svgElement("circle", {
+            cx: node.x,
+            cy: node.y,
+            r: Math.min(9, 4 + Math.sqrt(node.weight) * .55)
+          });
+          const label = svgElement("text", {
+            x: node.x + (column.anchor === "end" ? -11 : 11),
+            y: node.y + 4,
+            "text-anchor": column.anchor
+          });
+          label.textContent = truncate(node.label, column.maxChars);
+          const title = svgElement("title");
+          title.textContent = node.label + " — " + node.weight + " linked workbook record occurrence" + (node.weight === 1 ? "" : "s");
+          group.append(circle, label, title);
+          networkWorld.appendChild(group);
+        });
+        byId("network-stats").textContent = "Nodes: " + nodes.length + "  |  Edges: " + selectedEdges.length + "  |  Links count shared workbook records";
+        byId("network-details").textContent = nodes.length
+          ? "Select a node to see its connected terms and record count."
+          : "No terms match these network settings. Lower the minimum occurrence or increase the number of English headwords.";
+      };
+      const selectNetworkNode = (nodeId) => {
+        const node = networkState.nodeById.get(nodeId);
+        if (!node) return;
+        networkSelectedNodeId = node.id;
+        const connectedEdges = networkState.edges.filter((edge) => edge.source === node.id || edge.target === node.id);
+        const connectedNodeIds = new Set([node.id]);
+        connectedEdges.forEach((edge) => {
+          connectedNodeIds.add(edge.source);
+          connectedNodeIds.add(edge.target);
+        });
+        networkWorld.querySelectorAll(".network-node").forEach((element) => {
+          element.classList.toggle("is-selected", element.dataset.nodeId === node.id);
+          element.classList.toggle("is-muted", !connectedNodeIds.has(element.dataset.nodeId));
+        });
+        networkWorld.querySelectorAll(".network-edge").forEach((element) => {
+          const connected = element.dataset.source === node.id || element.dataset.target === node.id;
+          element.classList.toggle("is-highlighted", connected);
+          element.classList.toggle("is-muted", !connected);
+        });
+        const details = byId("network-details");
+        details.replaceChildren();
+        const heading = document.createElement("strong");
+        heading.textContent = (node.type === "english" ? "English headword: " : node.type === "hk" ? "Hong Kong term: " : "Taiwan term: ") + node.label;
+        details.appendChild(heading);
+        const summary = document.createElement("p");
+        summary.textContent = node.weight + " linked workbook record occurrence" + (node.weight === 1 ? "" : "s") + ".";
+        details.appendChild(summary);
+        const list = document.createElement("ul");
+        connectedEdges
+          .sort((a, b) => b.count - a.count || a.termLabel.localeCompare(b.termLabel, "zh-Hant"))
+          .slice(0, 12)
+          .forEach((edge) => {
+            const item = document.createElement("li");
+            item.textContent = (edge.jurisdiction === "hk" ? "Hong Kong: " : "Taiwan: ") +
+              (node.type === "english" ? edge.termLabel : edge.englishLabel) +
+              " (" + edge.count + " record" + (edge.count === 1 ? "" : "s") + ")";
+            list.appendChild(item);
+          });
+        details.appendChild(list);
+      };
+      const updateNetworkTransform = () => {
+        networkWorld.setAttribute(
+          "transform",
+          "translate(" + networkTransform.x + " " + networkTransform.y + ") scale(" + networkTransform.scale + ")"
+        );
+      };
+      networkSvg.addEventListener("click", (event) => {
+        const nodeElement = event.target.closest(".network-node");
+        if (nodeElement) selectNetworkNode(nodeElement.dataset.nodeId);
+      });
+      networkSvg.addEventListener("keydown", (event) => {
+        const nodeElement = event.target.closest(".network-node");
+        if (nodeElement && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          selectNetworkNode(nodeElement.dataset.nodeId);
+        }
+      });
+      networkSvg.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || event.target.closest(".network-node")) return;
+        networkPanStart = { x: event.clientX, y: event.clientY, panX: networkTransform.x, panY: networkTransform.y };
+        networkSvg.classList.add("is-panning");
+        networkSvg.setPointerCapture(event.pointerId);
+      });
+      networkSvg.addEventListener("pointermove", (event) => {
+        if (!networkPanStart) return;
+        const scale = 1000 / networkSvg.getBoundingClientRect().width / networkTransform.scale;
+        networkTransform.x = networkPanStart.panX + (event.clientX - networkPanStart.x) * scale;
+        networkTransform.y = networkPanStart.panY + (event.clientY - networkPanStart.y) * scale;
+        updateNetworkTransform();
+      });
+      const endNetworkPan = () => {
+        networkPanStart = null;
+        networkSvg.classList.remove("is-panning");
+      };
+      networkSvg.addEventListener("pointerup", endNetworkPan);
+      networkSvg.addEventListener("pointercancel", endNetworkPan);
+      networkSvg.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        const rect = networkSvg.getBoundingClientRect();
+        const unitsPerPixel = 1000 / rect.width;
+        const pointerX = (event.clientX - rect.left) * unitsPerPixel;
+        const pointerY = (event.clientY - rect.top) * unitsPerPixel;
+        const graphX = (pointerX - networkTransform.x) / networkTransform.scale;
+        const graphY = (pointerY - networkTransform.y) / networkTransform.scale;
+        const nextScale = Math.max(.65, Math.min(2.5, networkTransform.scale * (event.deltaY < 0 ? 1.1 : .9)));
+        networkTransform.scale = nextScale;
+        networkTransform.x = pointerX - graphX * nextScale;
+        networkTransform.y = pointerY - graphY * nextScale;
+        updateNetworkTransform();
+      }, { passive: false });
+      byId("network-region").addEventListener("change", renderNetwork);
+      [
+        ["network-top-english", "network-top-english-value"],
+        ["network-max-translations", "network-max-translations-value"],
+        ["network-min-occurrence", "network-min-occurrence-value"]
+      ].forEach(([inputId, outputId]) => {
+        byId(inputId).addEventListener("input", () => {
+          byId(outputId).textContent = byId(inputId).value;
+          renderNetwork();
+        });
+      });
+      byId("network-randomize").addEventListener("click", () => { networkRandomized = true; renderNetwork(); });
+      byId("network-top-frequency").addEventListener("click", () => { networkRandomized = false; renderNetwork(); });
+      const populateCategories = () => {
+        const names = [...new Set(records.flatMap((record) => clean(record.categories)))].sort((a, b) => a.localeCompare(b));
+        names.forEach((name) => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          categorySelect.appendChild(option);
+        });
+        byId("category-count").textContent = String(names.length);
+        byId("entry-count").textContent = String(records.length);
+        byId("header-entry-count").textContent = String(records.length);
+      };
+      const exportCsv = () => {
+        const query = queryInput.value.trim();
+        const columns = ["English headword", "Matched Hong Kong English–Chinese pairs", "Matched Taiwan English–Chinese pairs", "Hong Kong sources", "Taiwan categories", "Taiwan record IDs"];
+        const rows = matchedRecords.map((record) => [
+          record.english || record.hkHeadword || "",
+          pairSummary(pairsForRecord(record, "hk", query)),
+          pairSummary(pairsForRecord(record, "tw", query)),
+          clean(record.hkSources).join(" ; "),
+          clean(record.categories).join(" ; "),
+          clean(record.recordIds).join(" ; ")
+        ]);
+        downloadCsv("hk-taiwan-legal-glossary.csv", columns, rows);
+      };
+      const exportEnglishIndex = () => {
+        const rows = getFilteredEnglishIndex().map((entry) => [
+          entry.expression,
+          [entry.hkRows.size ? "Hong Kong" : "", entry.twRows.size ? "Taiwan" : ""].filter(Boolean).join(" ; "),
+          [...entry.hkChinese].join(" ; ") || (entry.hkRows.size ? "Not supplied in the workbook" : ""),
+          [...entry.twChinese].join(" ; ") || (entry.twRows.size ? "Not supplied in the workbook" : ""),
+          entry.hkRows.size,
+          entry.twRows.size
+        ]);
+        downloadCsv("hk-taiwan-english-expression-index.csv", ["English expression", "Jurisdictions", "Hong Kong Traditional Chinese", "Taiwan Traditional Chinese", "Hong Kong records", "Taiwan records"], rows);
+      };
+
+      populateCategories();
+      renderCharts();
+      renderNetwork();
+      renderTopTerms("hk", "top-term-body");
+      renderTopTerms("tw", "top-taiwan-term-body");
+      renderEnglishIndex();
+      renderResults();
+      const openJurisdictionGlossary = (region) => {
+        byId("quick-query").value = "";
+        queryInput.value = "";
+        jurisdictionSelect.value = region;
+        categorySelect.value = "";
+        activeLetter = "";
+        activeHkCategory = "";
+        resultLimit = 24;
+        tableLimit = 60;
+        renderResults();
+      };
+      byId("hongkong-cover-link").addEventListener("click", () => openJurisdictionGlossary("hk"));
+      byId("taiwan-cover-link").addEventListener("click", () => openJurisdictionGlossary("tw"));
+      queryInput.addEventListener("input", () => { activeLetter = ""; resultLimit = 24; tableLimit = 60; renderResults(); });
+      jurisdictionSelect.addEventListener("change", () => { activeHkCategory = ""; renderResults(); });
+      categorySelect.addEventListener("change", () => { activeHkCategory = ""; renderResults(); });
+      byId("quick-search-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        queryInput.value = byId("quick-query").value;
+        activeLetter = "";
+        resultLimit = 24;
+        tableLimit = 60;
+        renderResults();
+        document.getElementById("search").scrollIntoView();
+      });
+      byId("more-results").addEventListener("click", () => { resultLimit += 24; renderResults(); });
+      byId("more-table").addEventListener("click", () => { tableLimit += 60; renderTable(); });
+      byId("export-button").addEventListener("click", exportCsv);
+      byId("english-index-query").addEventListener("input", () => { englishIndexLimit = 100; renderEnglishIndex(); });
+      byId("english-index-region").addEventListener("change", () => { englishIndexLimit = 100; renderEnglishIndex(); });
+      byId("english-index-more").addEventListener("click", () => { englishIndexLimit += 100; renderEnglishIndex(); });
+      byId("english-index-export").addEventListener("click", exportEnglishIndex);
+      byId("submit-feedback").addEventListener("click", () => {
+        const message = byId("feedback-message").value.trim();
+        const status = byId("feedback-status");
+        if (!message) {
+          status.textContent = "Enter your feedback before submitting.";
+          return;
+        }
+        feedbackAction += 1;
+        try {
+          const entries = readFeedbackEntries();
+          entries.push({ submittedAt: new Date().toISOString(), message });
+          window.localStorage.setItem(feedbackStorageKey, JSON.stringify(entries));
+          byId("export-feedback").disabled = false;
+          byId("feedback-message").value = "";
+          status.textContent = "Feedback saved in this browser. " + entries.length + " submission" + (entries.length === 1 ? "" : "s") + " available to export.";
+        } catch (error) {
+          status.textContent = "Unable to save feedback in this browser. Check storage permissions and try again.";
+        }
+      });
+      byId("export-feedback").addEventListener("click", () => {
+        const status = byId("feedback-status");
+        let entries;
+        try {
+          entries = readFeedbackEntries();
+        } catch (error) {
+          byId("export-feedback").disabled = true;
+          status.textContent = "Unable to read saved feedback in this browser.";
+          return;
+        }
+        if (!entries.length) {
+          byId("export-feedback").disabled = true;
+          status.textContent = "There are no saved feedback submissions to export.";
+          return;
+        }
+        try {
+          const rows = entries.map((entry) => [entry.submittedAt, entry.message]);
+          downloadCsv("hk-taiwan-legal-atlas-feedback.csv", ["Submitted at (UTC)", "Feedback"], rows);
+          status.textContent = "Exported " + entries.length + " feedback submission" + (entries.length === 1 ? "" : "s") + " as a CSV file.";
+        } catch (error) {
+          status.textContent = "Unable to export feedback as CSV. Try again.";
+        }
+      });
+      byId("copy-feedback").addEventListener("click", async () => {
+        const message = byId("feedback-message").value;
+        const status = byId("feedback-status");
+        if (!message.trim()) {
+          status.textContent = "Enter your feedback before copying.";
+          return;
+        }
+        const action = ++feedbackAction;
+        status.textContent = "Copying feedback…";
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(message);
+            copied = true;
+          } catch (error) {
+            copied = false;
+          }
+        }
+        if (action !== feedbackAction) return;
+        if (!copied && typeof document.execCommand === "function") {
+          const helper = document.createElement("textarea");
+          helper.value = message;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.left = "-9999px";
+          document.body.appendChild(helper);
+          helper.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch (error) {
+            copied = false;
+          }
+          helper.remove();
+        }
+        if (action !== feedbackAction) return;
+        status.textContent = copied
+          ? "Copied to clipboard. Nothing was sent."
+          : "Automatic copy failed. Select the feedback text and press Ctrl+C (or Cmd+C).";
+      });
+      byId("feedback-message").addEventListener("input", () => { feedbackAction += 1; byId("feedback-status").textContent = ""; });
+      byId("clear-feedback").addEventListener("click", () => {
+        feedbackAction += 1;
+        byId("feedback-message").value = "";
+        byId("feedback-status").textContent = "Feedback draft cleared.";
+      });
+      refreshFeedbackExportButton();
+    })();
+  </script>
+</body>
+</html>
